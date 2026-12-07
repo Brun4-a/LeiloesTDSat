@@ -106,8 +106,37 @@ public class ProdutosDAO {
             try{ if (prepare != null) prepare.close(); } catch (Exception e) {}
             try{ if (conn != null) conn.close(); } catch (Exception e) {}
         }
-    }
-    
+    }   
+     public ArrayList <ProdutosDTO> listarProdutosVendidos() {
+         String sql = "SELECT * FROM produtos WHERE status = 'Vendido' ";
+         conectaDAO conecta = new conectaDAO();
+         conn = conecta.connectDB();
+         ArrayList<ProdutosDTO> listagemVendidos = new ArrayList<>();
+         
+         try {
+             prepare = conn.prepareStatement(sql);
+             resultset = prepare.executeQuery();
+             
+             while (resultset.next()) {
+                 ProdutosDTO produto = new ProdutosDTO();
+                 produto.setId(resultset.getInt("id"));
+                 produto.setNome(resultset.getString("nome"));
+                 produto.setValor(resultset.getInt("Valor"));
+                 produto.setStatus(resultset.getString("status"));
+                 
+                 listagemVendidos.add(produto);
+             }
+         }catch (SQLException erro) {
+             JOptionPane.showMessageDialog(null, "Erro ao listar produtos vendidos: " + erro.getMessage());
+        
+         } finally {
+             try { if (resultset != null) resultset.close(); } catch (Exception e) {}
+             try {if (prepare !=null) prepare.close(); } catch (Exception e) {}
+             try { if (conn !=null) conn.close(); } catch (Exception e) {}
+         }
+         
+         return listagemVendidos;
+     }
   
 }
     
